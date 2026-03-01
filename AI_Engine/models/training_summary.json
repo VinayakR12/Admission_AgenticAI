@@ -1,0 +1,87 @@
+{
+  "training_data_shape": [
+    721,
+    16
+  ],
+  "feature_names": [
+    "academic_score",
+    "engagement_score",
+    "proximity_score",
+    "commitment_score",
+    "branch_score",
+    "choice_factor_score",
+    "mht_cet_score_norm",
+    "jee_score_norm"
+  ],
+  "training_data_size": 721,
+  "timestamp": "2025-11-07T14:24:09.157716",
+  "system_status": {
+    "is_ready": true,
+    "training_data_size": 721,
+    "num_features": 8,
+    "feature_names": [
+      "academic_score",
+      "engagement_score",
+      "proximity_score",
+      "commitment_score",
+      "branch_score",
+      "choice_factor_score",
+      "mht_cet_score_norm",
+      "jee_score_norm"
+    ],
+    "model_metrics": {
+      "ocsvm": {
+        "inlier_rate": 0.8349514563106796,
+        "outlier_fraction": 0.16504854368932043,
+        "decision_score_mean": 1.765112727333972,
+        "decision_score_std": 1.7325933081819693
+      },
+      "gmm": {
+        "silhouette_score": 0.26288344037260963,
+        "log_likelihood": 22.263485821688413,
+        "bic": -30926.012149300685
+      },
+      "nn": {
+        "avg_distance": 0.5228209316744271
+      }
+    },
+    "data_preview": [
+      {
+        "student_name": "Atharva Vishwas Manglekar ",
+        "mobile_number": "7058559601",
+        "gender": "Male",
+        "admission_category": "VJ/NT/SBC",
+        "branch": "Computer Science & Engineering",
+        "district": "Kolhapur",
+        "taluka": "Hatkalangle ",
+        "mht_cet_score": 0.0,
+        "jee_score": 0.0,
+        "awareness_source": "Friends and Relatives;Students, Faculty, Staff and Alumini",
+        "visited_before": "Yes",
+        "admission_experience": "Excellent",
+        "future_plans": "Not Decided",
+        "attended_seminar": "No",
+        "accommodation": "Private Hostel",
+        "transport_mode": "Two Wheelers"
+      },
+      {
+        "student_name": "Preyanshi Vishnupant Patil ",
+        "mobile_number": "9763988800",
+        "gender": "Female",
+        "admission_category": "SEBC",
+        "branch": "Computer Science & Engineering (Data Science)",
+        "district": "Kolhapur",
+        "taluka": "Panhala ",
+        "mht_cet_score": 0.0,
+        "jee_score": 0.0,
+        "awareness_source": "Friends and Relatives",
+        "visited_before": "No",
+        "admission_experience": "Excellent",
+        "future_plans": "Job",
+        "attended_seminar": "No",
+        "accommodation": "Home",
+        "transport_mode": "College Bus"
+      }
+    ]
+  }
+}

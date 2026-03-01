@@ -1,0 +1,90 @@
+<!-- templates/dashboard.html - Ensure no undefined vars -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batch Dashboard - Admission Predictions</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 20px 0; }
+        .stat-box { background: #e7f3ff; padding: 15px; border-radius: 4px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #f8f9fa; }
+        .downloads { text-align: center; margin: 20px 0; }
+        .downloads a { margin: 0 10px; padding: 8px 16px; background: #007bff; color: white; text-decoration: none; border-radius: 4px; }
+        .downloads a:hover { background: #0056b3; }
+        .back-link { text-align: center; margin: 20px 0; }
+        .clear-link { text-align: center; margin: 20px 0; }
+        .clear-link a { color: #dc3545; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Batch Admission Prediction Dashboard</h1>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <h3>Total Students</h3>
+                <p>{{ stats.total }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>Low Priority</h3>
+                <p>{{ stats.low }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>Medium Priority</h3>
+                <p>{{ stats.medium }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>High Priority</h3>
+                <p>{{ stats.high }}</p>
+            </div>
+            <div class="stat-box">
+                <h3>Critical</h3>
+                <p>{{ stats.critical }}</p>
+            </div>
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Admission Likelihood %</th>
+                    <th>Priority Level</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for student in summary_data %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.likelihood }}</td>
+                    <td>{{ student.priority }}</td>
+                    <td><a href="{{ student.view_url }}">View Report</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+        <div class="downloads">
+            <strong>Download CSVs:</strong>
+            <a href="/download_all">All Students</a>
+            <a href="/download_low">Low Likelihood</a>
+            <a href="/download_medium">Medium Likelihood</a>
+            <a href="/download_high">High Likelihood</a>
+        </div>
+        
+        <div class="clear-link">
+            <a href="/clear">Clear Batch & Start New ←</a>
+        </div>
+        
+        <div class="back-link">
+            <a href="/">← Upload New Batch</a>
+        </div>
+    </div>
+</body>
+</html>

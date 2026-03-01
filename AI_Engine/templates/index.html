@@ -1,0 +1,154 @@
+<!-- templates/index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admission Prediction System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        form { display: grid; gap: 10px; }
+        label { font-weight: bold; }
+        input, select, textarea { padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+        button { background: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 DYPCET Admission Prediction</h1>
+        <p>Enter student details to predict admission likelihood.</p>
+        <form action="/predict" method="POST">
+            <label for="student_name">Student Name:</label>
+            <input type="text" id="student_name" name="student_name" required>
+
+            <label for="mobile_number">Mobile Number:</label>
+            <input type="tel" id="mobile_number" name="mobile_number">
+
+            <label for="mht_cet_score">MHT-CET Score:</label>
+            <input type="number" id="mht_cet_score" name="mht_cet_score" step="0.1" min="0" max="100">
+
+            <label for="jee_score">JEE Score:</label>
+            <input type="number" id="jee_score" name="jee_score" step="0.1" min="0" max="100">
+
+            <label for="branch">Branch:</label>
+            <select id="branch" name="branch">
+                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                <option value="Computer Science & Engineering (Artificial Intelligence & Machine Learning)">CSE (AI & ML)</option>
+                <option value="Computer Science & Engineering (Data Science)">CSE (Data Science)</option>
+                <option value="Electronics Telecommunication Engineering">Electronics & Telecommunication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Unknown">Other</option>
+            </select>
+
+            <label for="district">District:</label>
+            <input type="text" id="district" name="district" placeholder="e.g., Kolhapur">
+
+            <label for="visited_before">Visited Before?:</label>
+            <select id="visited_before" name="visited_before">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <label for="admission_experience">Admission Experience:</label>
+            <select id="admission_experience" name="admission_experience">
+                <option value="Excellent">Excellent</option>
+                <option value="Very Good">Very Good</option>
+                <option value="Good">Good</option>
+                <option value="Average">Average</option>
+                <option value="Need Improvement">Need Improvement</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <label for="future_plans">Future Plans:</label>
+            <select id="future_plans" name="future_plans">
+                <option value="Job">Job</option>
+                <option value="Higher Education">Higher Education</option>
+                <option value="Competitive exams.">Competitive Exams</option>
+                <option value="Entrepreneurship">Entrepreneurship</option>
+                <option value="Not Decided">Not Decided</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <label for="attended_seminar">Attended Seminar:</label>
+            <input type="text" id="attended_seminar" name="attended_seminar" placeholder="e.g., Yes- Kolhapur">
+
+            <label for="accommodation">Accommodation:</label>
+            <select id="accommodation" name="accommodation">
+                <option value="Private Hostel">Private Hostel</option>
+                <option value="Home">Home</option>
+                <option value="Relatives">Relatives</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <label for="transport_mode">Transport Mode:</label>
+            <select id="transport_mode" name="transport_mode">
+                <option value="College Bus">College Bus</option>
+                <option value="Two Wheelers">Two Wheelers</option>
+                <option value="Public Transportation- MSRTC/KMT Bus">Public Transport</option>
+                <option value="Walking">Walking</option>
+                <option value="Bicycle">Bicycle</option>
+                <option value="Unknown">Unknown</option>
+            </select>
+
+            <label for="choice_factors">Choice Factors (comma-separated):</label>
+            <textarea id="choice_factors" name="choice_factors" rows="3" placeholder="e.g., placement, autonomous, faculty"></textarea>
+
+            <button type="submit">Predict Admission Likelihood</button>
+        </form>
+    </div>
+</body>
+</html> -->
+
+
+
+
+
+<!-- templates/index.html - Corrected for no undefined variables -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Admission Prediction System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        form { display: grid; gap: 10px; }
+        label { font-weight: bold; }
+        input, select, textarea { padding: 8px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; }
+        button { background: #007bff; color: white; padding: 10px; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .note { background: #fff3cd; padding: 10px; border-radius: 4px; margin-top: 10px; }
+        .clear-link { text-align: center; margin-top: 20px; }
+        .clear-link a { color: #dc3545; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 DYPCET Batch Admission Prediction</h1>
+        <p>Upload a CSV file with student details (columns matching the original data format) to predict admission likelihood for multiple students.</p>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <label for="csv_file">CSV File:</label>
+            <input type="file" id="csv_file" name="csv_file" accept=".csv" required>
+
+            <div class="note">
+                <strong>Note:</strong> CSV should include columns like 'Students Full Name...', 'MHT-CET 2025-26 Score', 'Branch', etc. Missing columns will be handled as 'Unknown'. Check console logs for column matching details.
+            </div>
+
+            <button type="submit">Upload and Predict Batch</button>
+        </form>
+        
+        {% if has_batch %}
+        <div class="clear-link">
+            <a href="/clear">Clear Current Batch ←</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

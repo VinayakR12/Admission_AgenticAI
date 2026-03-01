@@ -1,0 +1,185 @@
+<!-- templates/report.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Prediction Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        h2 { color: #007bff; }
+        .profile { background: #e7f3ff; padding: 15px; border-radius: 4px; margin: 10px 0; }
+        .score { font-size: 2em; font-weight: bold; color: #28a745; }
+        .low { color: #dc3545; }
+        .medium { color: #ffc107; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 5px 0; }
+        .back-link { text-align: center; margin: 20px 0; }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Admission Prediction Report</h1>
+        
+        <div class="profile">
+            <h2>👤 Student Profile</h2>
+            <p><strong>Name:</strong> {{ report.student_profile.name }}</p>
+            <p><strong>Mobile:</strong> {{ report.student_profile.mobile }}</p>
+            <p><strong>MHT-CET Score:</strong> {{ report.student_profile.mht_cet_score }}</p>
+            <p><strong>JEE Score:</strong> {{ report.student_profile.jee_score }}</p>
+            <p><strong>Branch:</strong> {{ report.student_profile.branch_preference }}</p>
+            <p><strong>District:</strong> {{ report.student_profile.district }}</p>
+        </div>
+        
+        <h2>🎯 Likelihood Analysis</h2>
+        <p class="score {% if report.likelihood_analysis.overall_score < 0.4 %}low{% elif report.likelihood_analysis.overall_score < 0.6 %}medium{% endif %}">
+            {{ report.likelihood_analysis.percentage }} Admission Likelihood
+        </p>
+        <p><strong>Priority:</strong> {{ report.likelihood_analysis.priority_level }}</p>
+        <p><strong>Confidence:</strong> {{ report.likelihood_analysis.confidence_level }}</p>
+        <p><strong>Classification:</strong> {{ report.likelihood_analysis.model_classification }}</p>
+        
+        <h2>📊 Detailed Scoring</h2>
+        <ul>
+            {% for category, details in report.detailed_scoring.items() %}
+            <li><strong>{{ category.replace('_', ' ').title() }}:</strong> {{ "%.3f"|format(details.score) }} - {{ details.interpretation }}</li>
+            {% endfor %}
+        </ul>
+        
+        <h2>✅ Positive Indicators</h2>
+        <ul>
+            {% for indicator in report.prediction_reasoning.positive_indicators %}
+            <li>{{ indicator }}</li>
+            {% endfor %}
+        </ul>
+        
+        {% if report.prediction_reasoning.risk_factors %}
+        <h2>⚠️ Risk Factors</h2>
+        <ul>
+            {% for risk in report.prediction_reasoning.risk_factors %}
+            <li>{{ risk }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        
+        <h2>🎯 Action Strategy</h2>
+        <p><strong>Priority:</strong> {{ report.action_strategy.priority_level }}</p>
+        <p><strong>Success Probability:</strong> {{ report.action_strategy.success_probability }}</p>
+        <h3>Immediate Actions:</h3>
+        <ul>
+            {% for action in report.action_strategy.immediate_actions %}
+            <li>{{ action }}</li>
+            {% endfor %}
+        </ul>
+        <h3>Talking Points:</h3>
+        <ul>
+            {% for point in report.action_strategy.talking_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+        
+        <div class="back-link">
+            <a href="/">← Predict Another Student</a>
+        </div>
+        
+        <p><small>Generated: {{ report.timestamp }} | Model v{{ report.technical_details.model_version }}</small></p>
+    </div>
+</body>
+</html> -->
+
+
+
+<!-- templates/report.html - Back link to dashboard -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission Prediction Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        h2 { color: #007bff; }
+        .profile { background: #e7f3ff; padding: 15px; border-radius: 4px; margin: 10px 0; }
+        .score { font-size: 2em; font-weight: bold; color: #28a745; }
+        .low { color: #dc3545; }
+        .medium { color: #ffc107; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 5px 0; }
+        .back-link { text-align: center; margin: 20px 0; }
+        a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Admission Prediction Report</h1>
+        
+        <div class="profile">
+            <h2>👤 Student Profile</h2>
+            <p><strong>Name:</strong> {{ report.student_profile.name }}</p>
+            <p><strong>Mobile:</strong> {{ report.student_profile.mobile }}</p>
+            <p><strong>MHT-CET Score:</strong> {{ report.student_profile.mht_cet_score }}</p>
+            <p><strong>JEE Score:</strong> {{ report.student_profile.jee_score }}</p>
+            <p><strong>Branch:</strong> {{ report.student_profile.branch_preference }}</p>
+            <p><strong>District:</strong> {{ report.student_profile.district }}</p>
+        </div>
+        
+        <h2>🎯 Likelihood Analysis</h2>
+        <p class="score {% if report.likelihood_analysis.overall_score < 0.4 %}low{% elif report.likelihood_analysis.overall_score < 0.6 %}medium{% endif %}">
+            {{ report.likelihood_analysis.percentage }} Admission Likelihood
+        </p>
+        <p><strong>Priority:</strong> {{ report.likelihood_analysis.priority_level }}</p>
+        <p><strong>Confidence:</strong> {{ report.likelihood_analysis.confidence_level }}</p>
+        <p><strong>Classification:</strong> {{ report.likelihood_analysis.model_classification }}</p>
+        
+        <h2>📊 Detailed Scoring</h2>
+        <ul>
+            {% for category, details in report.detailed_scoring.items() %}
+            <li><strong>{{ category.replace('_', ' ').title() }}:</strong> {{ "%.3f"|format(details.score) }} - {{ details.interpretation }}</li>
+            {% endfor %}
+        </ul>
+        
+        <h2>✅ Positive Indicators</h2>
+        <ul>
+            {% for indicator in report.prediction_reasoning.positive_indicators %}
+            <li>{{ indicator }}</li>
+            {% endfor %}
+        </ul>
+        
+        {% if report.prediction_reasoning.risk_factors %}
+        <h2>⚠️ Risk Factors</h2>
+        <ul>
+            {% for risk in report.prediction_reasoning.risk_factors %}
+            <li>{{ risk }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        
+        <h2>🎯 Action Strategy</h2>
+        <p><strong>Priority:</strong> {{ report.action_strategy.priority_level }}</p>
+        <p><strong>Success Probability:</strong> {{ report.action_strategy.success_probability }}</p>
+        <h3>Immediate Actions:</h3>
+        <ul>
+            {% for action in report.action_strategy.immediate_actions %}
+            <li>{{ action }}</li>
+            {% endfor %}
+        </ul>
+        <h3>Talking Points:</h3>
+        <ul>
+            {% for point in report.action_strategy.talking_points %}
+            <li>{{ point }}</li>
+            {% endfor %}
+        </ul>
+        
+        <div class="back-link">
+            <a href="/dashboard">← Back to Dashboard</a>
+        </div>
+        
+        <p><small>Generated: {{ report.timestamp }} | Model v{{ report.technical_details.model_version }}</small></p>
+    </div>
+</body>
+</html>

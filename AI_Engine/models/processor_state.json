@@ -1,0 +1,64 @@
+{
+  "visit_map": {
+    "Yes": 1.0,
+    "No": 0.0,
+    "Unknown": 0.3
+  },
+  "experience_map": {
+    "Excellent": 1.0,
+    "Very Good": 0.8,
+    "Good": 0.6,
+    "Average": 0.4,
+    "Need Improvement": 0.2,
+    "Poor": 0.1,
+    "Unknown": 0.5
+  },
+  "local_districts": [
+    "Kolhapur",
+    "Sangli",
+    "Satara",
+    "Pune"
+  ],
+  "accommodation_map": {
+    "Private Hostel": 0.9,
+    "Home": 0.8,
+    "Relatives": 0.7,
+    "College Hostel": 0.85,
+    "Unknown": 0.5
+  },
+  "transport_map": {
+    "Walking": 0.9,
+    "College Bus": 0.8,
+    "Two Wheelers": 0.7,
+    "Public Transportation- MSRTC/KMT Bus": 0.6,
+    "Bicycle": 0.8,
+    "Four Wheelers": 0.65,
+    "Unknown": 0.5
+  },
+  "future_map": {
+    "Job": 0.8,
+    "Higher Education": 0.7,
+    "Competitive exams.": 0.6,
+    "Entrepreneurship": 0.9,
+    "Not Decided": 0.4,
+    "Unknown": 0.5
+  },
+  "branch_map": {
+    "Computer Science & Engineering": 0.95,
+    "Computer Science & Engineering (Artificial Intelligence & Machine Learning)": 0.9,
+    "Computer Science & Engineering (Data Science)": 0.85,
+    "Electronics & Telecommunication Engineering": 0.75,
+    "Mechanical Engineering": 0.7,
+    "Civil Engineering": 0.65,
+    "Unknown": 0.6
+  },
+  "high_value_factors": [
+    "placement",
+    "autonomous",
+    "faculty",
+    "naac",
+    "nba",
+    "infrastructure",
+    "location"
+  ]
+}
