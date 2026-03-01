@@ -40,7 +40,7 @@ const studentSchema = new mongoose.Schema({
   transportMode: { type: String, enum: ["Private", "Bus", "Other"], default: "Private" },
   languagePreference: { type: String, default: "Marathi" },
 
-  assignedFaculty: { type: mongoose.Schema.Types.ObjectId, ref: "User", default: "Unassigned" },
+  assignedFaculty: { type: mongoose.Schema.Types.ObjectId, ref: "User", default:null },
   assignedFacultyName: { type:"String" ,default: null },
 
   applicationStatus: {
